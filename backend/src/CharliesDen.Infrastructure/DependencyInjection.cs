@@ -53,6 +53,14 @@ public static class DependencyInjection
     {
         await using var scope = services.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<CharliesDenDbContext>();
-        await db.Database.EnsureCreatedAsync(cancellationToken);
+
+        // EnableRetryOnFailure (configured above) can't retry work inside a transaction it didn't
+        // start, and EF Core wraps schema creation + seeding in one. Running it through the
+        // execution strategy makes the whole unit retriable. Keep this wrapper when you
+        // switch to MigrateAsync in Exercise 1.
+        var strategy = db.Database.CreateExecutionStrategy();
+        await strategy.ExecuteAsync(
+            async ct => await db.Database.EnsureCreatedAsync(ct),
+            cancellationToken);
     }
 }

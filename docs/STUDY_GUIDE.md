@@ -43,7 +43,7 @@ schema with migrations that are reviewed, versioned and applied in order.
      --output-dir Persistence/Migrations
    ```
 4. Read the generated `Up()`/`Down()` methods and the model snapshot. Find the rowversion column and the unique indexes.
-5. Replace `EnsureCreatedAsync` with `MigrateAsync`. Seeding still runs, because `UseAsyncSeeding` is called after migrations too.
+5. Replace `EnsureCreatedAsync` with `MigrateAsync`, keeping the execution-strategy wrapper around it. Seeding still runs, because `UseAsyncSeeding` is called after migrations too.
 6. Add a column (for example `Plant.GrowthRate`), create a second migration, and see how it changes the snapshot.
 
 **Done when** the API starts against an empty database, creates it through migrations, and the integration tests still pass.
