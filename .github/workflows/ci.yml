@@ -13,9 +13,9 @@ jobs:
       run:
         working-directory: backend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v5
         with:
           global-json-file: backend/global.json
 
@@ -28,7 +28,7 @@ jobs:
       # Integration tests start SQL Server in Docker via Testcontainers.
       # GitHub's Ubuntu runners have Docker installed, so this just works.
       - name: Test
-        run: dotnet test CharliesDen.slnx --no-build --configuration Release --logger "console;verbosity=normal"
+        run: dotnet test CharliesDen.slnx --no-build --configuration Release --logger GitHubActions --logger "console;verbosity=normal"
 
   web:
     name: Web (typecheck + tests + build)
@@ -37,9 +37,9 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
 
