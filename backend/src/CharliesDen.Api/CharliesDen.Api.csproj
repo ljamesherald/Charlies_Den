@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- The ASP.NET Core host: HTTP endpoints, middleware, configuration, DI composition root. -->
+  <PropertyGroup>
+    <RootNamespace>CharliesDen.Api</RootNamespace>
+    <UserSecretsId>charlies-den-api</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CharliesDen.Application\CharliesDen.Application.csproj" />
+    <ProjectReference Include="..\CharliesDen.Infrastructure\CharliesDen.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <!-- Needed by `dotnet ef migrations add` (Exercise 1). PrivateAssets keeps it out of the published app. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The Infrastructure layer: EF Core, SQL Server, and anything else that talks
+    to the outside world. Implements interfaces defined by the Application layer.
+  -->
+  <PropertyGroup>
+    <RootNamespace>CharliesDen.Infrastructure</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CharliesDen.Application\CharliesDen.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Gives access to IConfiguration and health checks without extra packages. -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The Application layer: use cases (services), DTOs and validation.
+    Depends on Domain. It references EF Core only for IQueryable/DbSet
+    through ICharliesDenDbContext; it never knows which database is used.
+  -->
+  <PropertyGroup>
+    <RootNamespace>CharliesDen.Application</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CharliesDen.Domain\CharliesDen.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Lets the unit test project see internal types. -->
+    <InternalsVisibleTo Include="CharliesDen.UnitTests" />
+  </ItemGroup>
+</Project>

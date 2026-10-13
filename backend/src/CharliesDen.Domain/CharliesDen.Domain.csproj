@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The Domain layer: entities, enums and business rules.
+    It has NO package or project references, so business logic
+    never depends on EF Core, ASP.NET Core, or any other framework.
+  -->
+  <PropertyGroup>
+    <RootNamespace>CharliesDen.Domain</RootNamespace>
+  </PropertyGroup>
+</Project>

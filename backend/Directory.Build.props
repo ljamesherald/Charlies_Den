@@ -1,0 +1,14 @@
+<Project>
+  <!--
+    Settings shared by every project under /backend.
+    MSBuild walks up the folder tree and imports this file automatically.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Missing XML docs on public members would be noisy for a study project. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,59 @@
+# Send these requests straight from Visual Studio, Rider, or VS Code (REST Client extension).
+# Start the API first: `dotnet run --project src/CharliesDen.Api`
+
+@api = http://localhost:5080
+
+### Health check (also verifies the database connection)
+GET {{api}}/health
+
+### All categories
+GET {{api}}/api/categories
+
+### First page of the catalog
+GET {{api}}/api/plants
+
+### Easy aquarium plants, cheapest first
+GET {{api}}/api/plants?environment=Aquarium&careLevel=Easy&sort=PriceLowToHigh
+
+### Search by name, in-stock only, 6 per page
+GET {{api}}/api/plants?search=moss&inStockOnly=true&pageSize=6
+
+### One plant by slug
+GET {{api}}/api/plants/monte-carlo-aq-001
+
+### 404 for an unknown slug
+GET {{api}}/api/plants/does-not-exist
+
+### Create a plant (201 + Location header)
+POST {{api}}/api/plants
+Content-Type: application/json
+
+{
+  "sku": "AQ-010",
+  "commonName": "Staurogyne repens",
+  "scientificName": "Staurogyne repens",
+  "description": "A compact, bushy foreground stem plant that stays low with regular trims.",
+  "categorySlug": "aquatic-plants",
+  "price": 9.49,
+  "stockQuantity": 24,
+  "format": "TissueCultureCup",
+  "careLevel": "Easy",
+  "light": "Medium",
+  "environments": ["Aquarium", "Paludarium"],
+  "isRare": false
+}
+
+### Validation failure (400 with an "errors" object)
+POST {{api}}/api/plants
+Content-Type: application/json
+
+{
+  "sku": "bad sku!",
+  "commonName": "",
+  "categorySlug": "aquatic-plants",
+  "price": -1,
+  "environments": []
+}
+
+### OpenAPI document (Development only)
+GET {{api}}/openapi/v1.json

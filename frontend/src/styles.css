@@ -1,0 +1,678 @@
+/*
+  Charlie's Den: the visual language comes from the tissue culture lab.
+  Clear vessels, amber agar, moss-dark ink, with aquarium teal and orchid magenta as accents.
+  Scientific names are italic serif, following botanical convention.
+*/
+
+:root {
+  --paper: #f3f6f2;
+  --surface: #ffffff;
+  --glass: #e4efe8;
+  --ink: #14301f;
+  --ink-soft: #4a5e52;
+  --line: #c9d6cd;
+  --leaf: #2f7a4b;
+  --moss: #5b7f2a;
+  --water: #2e6f7e;
+  --agar: #e8d68a;
+  --agar-edge: #d4bc5e;
+  --orchid: #9c3d74;
+  --sundew: #b5452e;
+  --focus: #2e6f7e;
+
+  --font-ui: "Familjen Grotesk", system-ui, sans-serif;
+  --font-latin: "Source Serif 4", Georgia, serif;
+
+  --radius: 10px;
+  --gutter: clamp(16px, 4vw, 40px);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0f1a14;
+    --surface: #16241c;
+    --glass: #1e3328;
+    --ink: #e2ece5;
+    --ink-soft: #a3b6aa;
+    --line: #2d4537;
+    --leaf: #6cc28e;
+    --moss: #a5c766;
+    --water: #6bb7c8;
+    --agar: #b49a3c;
+    --agar-edge: #cdb453;
+    --orchid: #e083b8;
+    --sundew: #ec8a72;
+    --focus: #6bb7c8;
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+  background: var(--surface);
+  padding: 8px 12px;
+  z-index: 10;
+}
+
+.latin {
+  font-family: var(--font-latin);
+  font-style: italic;
+  color: var(--ink-soft);
+  margin: 0;
+}
+.latin.large {
+  font-size: 1.3rem;
+}
+
+/* ---- Shell ------------------------------------------------------------ */
+
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.brand-mark {
+  width: 30px;
+  height: 36px;
+}
+.brand-name {
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.site-header nav a {
+  text-decoration: none;
+  font-weight: 500;
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+}
+.site-header nav a.active {
+  border-bottom-color: var(--leaf);
+}
+
+.site-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--gutter) 64px;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 24px var(--gutter);
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+.site-footer p {
+  margin: 0 0 4px;
+  max-width: 70ch;
+}
+.footer-note {
+  opacity: 0.8;
+}
+
+/* ---- Catalog intro + category shelf ----------------------------------- */
+
+.catalog-intro {
+  padding: clamp(32px, 6vw, 64px) 0 0;
+}
+
+.catalog-intro h1 {
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  max-width: 18ch;
+}
+
+.lede {
+  font-size: 1.125rem;
+  color: var(--ink-soft);
+  max-width: 58ch;
+  margin: 16px 0 0;
+}
+
+/* The shelf: a row of culture cups standing on one long lab shelf. */
+.shelf {
+  display: flex;
+  gap: clamp(8px, 2vw, 24px);
+  margin-top: 36px;
+  padding: 0 4px;
+  overflow-x: auto;
+  border-bottom: 6px solid var(--ink);
+  scrollbar-width: thin;
+}
+
+.shelf-item {
+  flex: 0 0 auto;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 116px;
+  padding: 8px 4px 12px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: center;
+}
+
+.shelf-cup {
+  width: 64px;
+  height: 78px;
+  transition: transform 180ms ease;
+}
+
+.shelf-item[aria-pressed="true"] .shelf-cup {
+  transform: translateY(-8px);
+}
+
+.shelf-name {
+  margin-top: 6px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.2;
+}
+.shelf-item[aria-pressed="true"] .shelf-name {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.shelf-count {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.shelf-item:hover .shelf-cup {
+  transform: translateY(-4px);
+}
+
+/* ---- Catalog body ----------------------------------------------------- */
+
+.catalog-body {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 48px);
+  margin-top: 32px;
+}
+
+.filters-disclosure > summary {
+  display: none;
+}
+
+.filters {
+  display: grid;
+  gap: 20px;
+  position: sticky;
+  top: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.field > label,
+.field > legend {
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.field input[type="search"],
+.field select,
+.sort select {
+  width: 100%;
+  padding: 9px 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  position: relative;
+}
+.chip input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.chip span {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.88rem;
+  background: var(--surface);
+}
+.chip input:checked + span {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.chip input:focus-visible + span {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.checks {
+  gap: 8px;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+.check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--leaf);
+}
+
+.link-button {
+  justify-self: start;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.results-bar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.results-count {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.sort select {
+  width: auto;
+}
+
+.plant-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 28px 20px;
+  transition: opacity 150ms ease;
+}
+.plant-grid.is-stale {
+  opacity: 0.55;
+}
+
+/* ---- Plant card ------------------------------------------------------- */
+
+.plant-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+}
+
+.plant-card-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 5 / 4;
+  background: var(--glass);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.plant-card-visual svg {
+  width: 46%;
+  height: auto;
+}
+.plant-card-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.plant-card-body {
+  padding-top: 12px;
+}
+
+.plant-card-title {
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.plant-card-title a {
+  text-decoration: none;
+}
+/* Stretch the link over the whole card so the card is one big click target. */
+.plant-card-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.plant-card:hover .plant-card-title a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.plant-card-title a:focus-visible {
+  outline: none;
+}
+.plant-card-title a:focus-visible::after {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: var(--radius);
+}
+
+.plant-card .latin {
+  font-size: 0.95rem;
+}
+
+.plant-card-facts {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.plant-card-price {
+  margin: 8px 0 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.plant-card.is-sold-out .plant-card-visual {
+  filter: grayscale(0.7);
+  opacity: 0.75;
+}
+.sold-out {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.badge-rare {
+  background: var(--orchid);
+  color: #fff;
+}
+.plant-card-visual .badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+/* ---- Pagination + states ---------------------------------------------- */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.pagination button,
+.status-message button {
+  padding: 8px 16px;
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.status-message {
+  padding: 48px 0;
+  max-width: 52ch;
+}
+.status-message h2 {
+  font-size: 1.4rem;
+}
+.status-message p {
+  color: var(--ink-soft);
+}
+
+.loading {
+  color: var(--ink-soft);
+  padding: 24px 0;
+}
+
+/* ---- Plant detail ----------------------------------------------------- */
+
+.plant-detail {
+  padding-top: 24px;
+}
+
+.breadcrumb {
+  display: flex;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.plant-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(24px, 5vw, 64px);
+  margin-top: 24px;
+  align-items: start;
+}
+
+.plant-detail-visual {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--glass);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.plant-detail-visual svg {
+  width: 52%;
+  height: auto;
+}
+.plant-detail-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.plant-detail-info h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-top: 8px;
+}
+
+.plant-detail-price {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 20px 0 0;
+}
+
+.stock {
+  margin: 2px 0 16px;
+  color: var(--leaf);
+  font-weight: 500;
+}
+.stock.is-out {
+  color: var(--sundew);
+}
+
+button.primary {
+  padding: 12px 24px;
+  background: var(--ink);
+  color: var(--paper);
+  border: 0;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.plant-detail-description {
+  margin: 24px 0;
+  max-width: 62ch;
+  font-size: 1.05rem;
+}
+
+.care-sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.care-sheet > div {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.care-sheet dt {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.care-sheet dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+
+/* ---- Small screens ---------------------------------------------------- */
+
+@media (max-width: 820px) {
+  .catalog-body {
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    position: static;
+    padding-top: 16px;
+  }
+
+  .filters-disclosure {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    background: var(--surface);
+  }
+  .filters-disclosure > summary {
+    display: list-item;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .plant-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .plant-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 24px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

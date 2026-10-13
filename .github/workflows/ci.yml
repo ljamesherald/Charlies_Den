@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  api:
+    name: API (.NET build + tests)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: backend/global.json
+
+      - name: Restore
+        run: dotnet restore CharliesDen.slnx
+
+      - name: Build
+        run: dotnet build CharliesDen.slnx --no-restore --configuration Release
+
+      # Integration tests start SQL Server in Docker via Testcontainers.
+      # GitHub's Ubuntu runners have Docker installed, so this just works.
+      - name: Test
+        run: dotnet test CharliesDen.slnx --no-build --configuration Release --logger "console;verbosity=normal"
+
+  web:
+    name: Web (typecheck + tests + build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Uses `npm ci` once package-lock.json is committed (see README), `npm install` until then.
+      - name: Install
+        run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
